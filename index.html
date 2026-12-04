@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redpawn</title>
+<meta name="description" content="Kafka API compatible streaming platform in C++ with an in-broker key index. A fork of Redpanda. Not affiliated with Redpanda Data.">
+<meta property="og:title" content="Redpawn">
+<meta property="og:description" content="Streaming for the rank and file.">
+<meta property="og:image" content="https://sonirico.github.io/redpawn/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Courier+Prime:wght@400;700&family=VT323&display=swap">
+<style>
+:root { --red: #E63639; --coal: #1C1C1E; --paper: #D8CFB8; --ink: #2B2622; --olive: #5B5A3C; --green: #3F6B4A; --bone: #EDEAE3; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Courier Prime', monospace; font-size: 17px; line-height: 1.5; }
+a { color: inherit; }
+.head { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; }
+.label { font-family: 'VT323', monospace; text-transform: uppercase; font-size: 22px; line-height: 1; letter-spacing: 0.06em; color: var(--olive); }
+.stamp { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 26px; line-height: 1; letter-spacing: 0.14em; border: 4px solid; padding: 8px 16px 6px; opacity: 0.82; white-space: nowrap; }
+header { background: var(--coal); color: var(--bone); padding: 40px 16px 48px; text-align: center; }
+header .label { color: var(--bone); display: flex; justify-content: space-between; max-width: 860px; margin: 0 auto 8px; }
+header img { width: min(300px, 70vw); height: auto; }
+h1 { font-size: clamp(72px, 19vw, 150px); line-height: 0.9; letter-spacing: 0.02em; margin: 0; }
+header p { font-size: 22px; margin: 10px 0 26px; }
+header .stamp { color: var(--red); transform: rotate(-4deg); }
+main { max-width: 860px; margin: 0 auto; padding: 40px 16px 56px; }
+section { margin-bottom: 36px; }
+h2 { font-size: 44px; line-height: 0.95; letter-spacing: 0.04em; margin: 8px 0 14px; padding-bottom: 8px; border-bottom: 4px double var(--ink); }
+pre { background: var(--coal); color: var(--bone); border: 2px solid var(--ink); padding: 14px 16px; margin: 14px 0; overflow-x: auto; font-family: 'Courier Prime', monospace; font-size: 16px; }
+code { font-family: 'Courier Prime', monospace; font-weight: 700; overflow-wrap: anywhere; }
+.row { display: flex; gap: 12px; border-bottom: 1px solid var(--ink); padding: 8px 0; }
+.row div:first-child { width: 110px; flex: none; color: var(--olive); text-transform: uppercase; }
+.approved { color: var(--green); transform: rotate(4deg); float: right; margin-top: -4px; }
+.button { display: inline-block; background: var(--red); color: var(--coal); font-weight: 700; text-decoration: none; padding: 10px 18px; border: 2px solid var(--ink); margin: 6px 10px 0 0; }
+.button.plain { background: none; color: var(--ink); }
+.notice { border: 2px solid var(--ink); padding: 10px 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.notice span { color: var(--olive); }
+</style>
+</head>
+<body>
+<header>
+  <div class="label"><span>Bureau of streams</span><span>Form 26-B</span></div>
+  <img src="mark.png" alt="Redpawn mark: a red pawn pressed like a rubber stamp">
+  <h1 class="head">Redpawn</h1>
+  <p>Streaming for the rank and file.</p>
+  <div class="stamp">Glory to the log</div>
+</header>
+<main>
+  <section>
+    <div class="label">01 / Subject</div>
+    <h2 class="head">What it is</h2>
+    <p>Redpawn is a Kafka API compatible streaming platform written in C++, with one thread per core and no JVM.</p>
+    <p>The upstream repository, <a href="https://github.com/redpanda-data/redpanda">github.com/redpanda-data/redpanda</a>, is archived and read-only. Redpawn continues from its <code>dev</code> branch.</p>
+  </section>
+  <section>
+    <div class="label">02 / Addition</div>
+    <h2 class="head">Read by key</h2>
+    <p>A key index per partition. A compacted topic that opts in can be read by key over HTTP, without scanning the log.</p>
+    <pre>GET /kv/{topic}/{key}[?partition=N]</pre>
+    <p>The endpoint is served by Pandaproxy. It returns the value of the latest record with that key.</p>
+  </section>
+  <section>
+    <div class="label">03 / Procedure</div>
+    <h2 class="head">Turn it on</h2>
+    <div class="stamp approved">Approved</div>
+    <p>The index is off by default.</p>
+    <div class="row"><div>Cluster</div><div>Set <code>kv_index_enabled</code> to <code>true</code> and restart.</div></div>
+    <div class="row"><div>Topic</div><div>Set <code>redpanda.kv.index.enabled</code> to <code>true</code> on a topic whose <code>cleanup.policy</code> includes <code>compact</code>.</div></div>
+    <div class="row"><div>Status</div><div>Proof of concept. The design, the status codes and the known limits are in the <a href="https://github.com/sonirico/redpawn/blob/dev/docs/rfcs/20260817_topic_key_index.md">RFC</a>.</div></div>
+  </section>
+  <section>
+    <div class="label">04 / Names</div>
+    <h2 class="head">What keeps its name</h2>
+    <p>Only the project is renamed. The binaries, packages and configuration properties keep the Redpanda names, such as <code>redpanda</code> and <code>rpk</code>.</p>
+  </section>
+  <section>
+    <div class="label">05 / Issue</div>
+    <h2 class="head">Build it</h2>
+    <pre>sudo ./bazel/install-deps.sh
+bazel build //...
+bazel test //...</pre>
+    <a class="button" href="https://github.com/sonirico/redpawn">Source on GitHub</a>
+    <a class="button plain" href="https://github.com/sonirico/redpawn/blob/dev/docs/rfcs/20260817_topic_key_index.md">Read the RFC</a>
+  </section>
+  <div class="notice"><div><b>NOTICE.</b> A fork of Redpanda. Not affiliated with Redpanda Data.</div><span>The code keeps the upstream licenses.</span></div>
+</main>
+</body>
+</html>
